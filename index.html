@@ -1,285 +1,72 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Majestic Case Simulator</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        body {
-            background-color: #121215;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0;
-            padding: 15px;
-            user-select: none;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            max-width: 600px;
-            margin-bottom: 15px;
-            background: #1c1c22;
-            padding: 12px 15px;
-            border-radius: 12px;
-            box-sizing: border-box;
-        }
-        .balance-box { display: flex; align-items: center; gap: 10px; }
-        .balance { color: #e5194b; font-weight: bold; font-size: 16px; }
-        .add-btn {
-            background: #32d74b;
-            color: #000;
-            border: none;
-            border-radius: 6px;
-            padding: 6px 10px;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        /* Выбор кейсов */
-        .cases-tabs {
-            display: flex;
-            gap: 8px;
-            width: 100%;
-            max-width: 600px;
-            margin-bottom: 15px;
-        }
-        .case-tab {
-            flex: 1;
-            background: #1c1c22;
-            border: 2px solid #2c2c35;
-            color: #fff;
-            padding: 10px 5px;
-            border-radius: 10px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .case-tab.active {
-            border-color: #e5194b;
-            background: #281920;
-        }
-        .case-tab-title { font-weight: bold; font-size: 14px; display: block; }
-        .case-tab-price { font-size: 12px; color: #aaa; margin-top: 3px; display: block; }
-
-        .roulette-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            height: 140px;
-            background: #1c1c22;
-            border: 2px solid #2c2c35;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 15px;
-        }
-        .pointer {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            width: 3px;
-            height: 100%;
-            background: #e5194b;
-            transform: translateX(-50%);
-            z-index: 10;
-            box-shadow: 0 0 10px #e5194b;
-        }
-        .roulette-track {
-            display: flex;
-            height: 100%;
-            align-items: center;
-        }
-        .item-card {
-            min-width: 120px;
-            height: 110px;
-            margin: 0 5px;
-            background: #25252d;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 5px;
-            box-sizing: border-box;
-            border-bottom: 4px solid gray;
-            font-size: 12px;
-        }
-        .item-icon { font-size: 28px; margin-bottom: 6px; }
-        .common { border-color: #8e8e93; }
-        .rare { border-color: #0a84ff; }
-        .epic { border-color: #bf5af2; }
-        .legendary { border-color: #ffd60a; background: #2f2a18; }
-
-        .spin-btn {
-            background: #e5194b;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 100%;
-            max-width: 320px;
-        }
-        .spin-btn:disabled { background: #555; }
-
-        .inventory {
-            width: 100%;
-            max-width: 600px;
-            margin-top: 25px;
-        }
-        .inv-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .sell-all-btn {
-            background: #2c2c35;
-            color: #fff;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-        .inv-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .inv-item {
-            background: #1c1c22;
-            padding: 10px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 12px;
-            border-bottom: 3px solid gray;
-        }
-        .sell-btn {
-            margin-top: 8px;
-            padding: 5px 8px;
-            font-size: 11px;
-            background: #32d74b;
-            color: #000;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            width: 100%;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majestic Case Simulator</title>
+<script src="https://telegram.org"></script>
+<style>
+body{background:#121215;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;margin:0;padding:15px;user-select:none}
+.header{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:600px;margin-bottom:15px;background:#1c1c22;padding:12px 15px;border-radius:12px;box-sizing:border-box}
+.balance-box{display:flex;align-items:center;gap:10px}
+.balance{color:#e5194b;font-weight:bold;font-size:16px}
+.add-btn{background:#32d74b;color:#000;border:none;border-radius:6px;padding:6px 10px;font-weight:bold;font-size:13px;cursor:pointer}
+.cases-tabs{display:flex;gap:8px;width:100%;max-width:600px;margin-bottom:15px}
+.case-tab{flex:1;background:#1c1c22;border:2px solid #2c2c35;color:#fff;padding:10px 5px;border-radius:10px;text-align:center;cursor:pointer}
+.case-tab.active{border-color:#e5194b;background:#281920}
+.case-tab-title{font-weight:bold;font-size:14px;display:block}
+.case-tab-price{font-size:12px;color:#aaa;margin-top:3px;display:block}
+.roulette-wrapper{position:relative;width:100%;max-width:600px;height:140px;background:#1c1c22;border:2px solid #2c2c35;border-radius:12px;overflow:hidden;margin-bottom:15px}
+.pointer{position:absolute;top:0;left:50%;width:3px;height:100%;background:#e5194b;transform:translateX(-50%);z-index:10;box-shadow:0 0 10px #e5194b}
+.roulette-track{display:flex;height:100%;align-items:center}
+.item-card{min-width:120px;height:110px;margin:0 5px;background:#25252d;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px;box-sizing:border-box;border-bottom:4px solid gray;font-size:12px}
+.item-icon{font-size:28px;margin-bottom:6px}
+.common{border-color:#8e8e93}.rare{border-color:#0a84ff}.epic{border-color:#bf5af2}.legendary{border-color:#ffd60a;background:#2f2a18}
+.spin-btn{background:#e5194b;color:#fff;border:none;padding:15px 30px;font-size:16px;font-weight:bold;border-radius:10px;cursor:pointer;width:100%;max-width:320px}
+.spin-btn:disabled{background:#555}
+.inventory{width:100%;max-width:600px;margin-top:25px}
+.inv-header{display:flex;justify-content:space-between;align-items:center}
+.sell-all-btn{background:#2c2c35;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:10px}
+.inv-item{background:#1c1c22;padding:10px;border-radius:8px;text-align:center;font-size:12px;border-bottom:3px solid gray}
+.sell-btn{margin-top:8px;padding:5px 8px;font-size:11px;background:#32d74b;color:#000;border:none;border-radius:5px;font-weight:bold;width:100%}
+</style>
 </head>
 <body>
-
-    <div class="header">
-        <div id="username">Игрок</div>
-        <div class="balance-box">
-            <div class="balance"><span id="mc-count">1000</span> MC</div>
-            <button class="add-btn" onclick="addBalance()">+1000</button>
-        </div>
-    </div>
-
-    <div class="cases-tabs">
-        <div class="case-tab active" id="tab-cars" onclick="selectCase('cars')">
-            <span class="case-tab-title">🏎️ Тачки</span>
-            <span class="case-tab-price">500 MC</span>
-        </div>
-        <div class="case-tab" id="tab-weapons" onclick="selectCase('weapons')">
-            <span class="case-tab-title">🔫 Оружие</span>
-            <span class="case-tab-price">300 MC</span>
-        </div>
-        <div class="case-tab" id="tab-clothes" onclick="selectCase('clothes')">
-            <span class="case-tab-title">👕 Одежда</span>
-            <span class="case-tab-price">200 MC</span>
-        </div>
-    </div>
-
-    <div class="roulette-wrapper">
-        <div class="pointer"></div>
-        <div class="roulette-track" id="track"></div>
-    </div>
-
-    <button class="spin-btn" id="spin-btn" onclick="spin()">Открыть кейс (500 MC)</button>
-
-    <div class="inventory">
-        <div class="inv-header">
-            <h3>Инвентарь (<span id="inv-count">0</span>):</h3>
-            <button class="sell-all-btn" onclick="sellAll()">Продать всё</button>
-        </div>
-        <div class="inv-grid" id="inv-grid"></div>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-            document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
-        }
-
-        const casesData = {
-            cars: {
-                price: 500,
-                items: [
-                    { name: "ВАЗ 2107", icon: "🚗", rarity: "common", price: 150, chance: 40 },
-                    { name: "Toyota Camry 3.5", icon: "🚘", rarity: "rare", price: 400, chance: 30 },
-                    { name: "BMW M5 F90", icon: "🚙", rarity: "epic", price: 1200, chance: 18 },
-                    { name: "Mercedes G63 AMG", icon: "🚐", rarity: "epic", price: 2000, chance: 8 },
-                    { name: "Bugatti Chiron", icon: "🏎️", rarity: "legendary", price: 5000, chance: 4 }
-                ]
-            },
-            weapons: {
-                price: 300,
-                items: [
-                    { name: "Бита", icon: "🏏", rarity: "common", price: 80, chance: 40 },
-                    { name: "Пистолет Mk2", icon: "🔫", rarity: "rare", price: 250, chance: 30 },
-                    { name: "Карабин Mk2", icon: "🪖", rarity: "epic", price: 700, chance: 18 },
-                    { name: "Тяжелый пулемет", icon: "🔥", rarity: "epic", price: 1300, chance: 8 },
-                    { name: "Heavy Sniper Mk2", icon: "🎯", rarity: "legendary", price: 3500, chance: 4 }
-                ]
-            },
-            clothes: {
-                price: 200,
-                items: [
-                    { name: "Кепка обычная", icon: "🧢", rarity: "common", price: 50, chance: 40 },
-                    { name: "Худи Stone Island", icon: "🧥", rarity: "rare", price: 180, chance: 30 },
-                    { name: "Кроссовки Nike Air", icon: "👟", rarity: "epic", price: 450, chance: 18 },
-                    { name: "Рюкзак Gucci", icon: "🎒", rarity: "epic", price: 850, chance: 8 },
-                    { name: "Сет Луи Виттон", icon: "👑", rarity: "legendary", price: 2200, chance: 4 }
-                ]
-            }
-        };
-
-        let currentCase = 'cars';
-        let isSpinning = false;
-        let balance = parseInt(localStorage.getItem('mc_balance')) || 1000;
-        let inventory = JSON.parse(localStorage.getItem('mc_inv')) || [];
-
-        const track = document.getElementById('track');
-        const spinBtn = document.getElementById('spin-btn');
-        const CARD_WIDTH = 130;
-        const WIN_INDEX = 35;
-
-        function selectCase(caseKey) {
-            if (isSpinning) return;
-            currentCase = caseKey;
-            document.querySelectorAll('.case-tab').forEach(el => el.classList.remove('active'));
-            document.getElementById('tab-' + caseKey).classList.add('active');
-            spinBtn.innerText = `Открыть кейс (${casesData[currentCase].price} MC)`;
-            fillPreviewTrack();
-        }
-
-        function fillPreviewTrack() {
-            track.style.transition = 'none';
-            track.style.transform = 'translateX(0px)';
-            track.innerHTML = '';
-            const items = casesData[currentCase].items;
-            for (let i = 0; i < 10; i++) {
-                const item = items[i % items.length];
+<div class="header">
+<div id="username">Игрок</div>
+<div class="balance-box"><div class="balance"><span id="mc-count">1000</span> MC</div><button class="add-btn" onclick="addBalance()">+1000</button></div>
+</div>
+<div class="cases-tabs">
+<div class="case-tab active" id="tab-cars" onclick="selectCase('cars')"><span class="case-tab-title">🏎️ Тачки</span><span class="case-tab-price">500 MC</span></div>
+<div class="case-tab" id="tab-weapons" onclick="selectCase('weapons')"><span class="case-tab-title">🔫 Оружие</span><span class="case-tab-price">300 MC</span></div>
+<div class="case-tab" id="tab-clothes" onclick="selectCase('clothes')"><span class="case-tab-title">👕 Одежда</span><span class="case-tab-price">200 MC</span></div>
+</div>
+<div class="roulette-wrapper"><div class="pointer"></div><div class="roulette-track" id="track"></div></div>
+<button class="spin-btn" id="spin-btn" onclick="spin()">Открыть кейс (500 MC)</button>
+<div class="inventory">
+<div class="inv-header"><h3>Инвентарь (<span id="inv-count">0</span>):</h3><button class="sell-all-btn" onclick="sellAll()">Продать всё</button></div>
+<div class="inv-grid" id="inv-grid"></div>
+</div>
+<script>
+const tg=window.Telegram.WebApp;tg.expand();
+if(tg.initDataUnsafe&&tg.initDataUnsafe.user){document.getElementById('username').innerText=tg.initDataUnsafe.user.first_name;}
+const casesData={
+cars:{price:500,items:[{name:"ВАЗ 2107",icon:"🚗",rarity:"common",price:150,chance:40},{name:"Toyota Camry 3.5",icon:"🚘",rarity:"rare",price:400,chance:30},{name:"BMW M5 F90",icon:"🚙",rarity:"epic",price:1200,chance:18},{name:"Mercedes G63 AMG",icon:"🚐",rarity:"epic",price:2000,chance:8},{name:"Bugatti Chiron",icon:"🏎️",rarity:"legendary",price:5000,chance:4}]},
+weapons:{price:300,items:[{name:"Бита",icon:"🏏",rarity:"common",price:80,chance:40},{name:"Пистолет Mk2",icon:"🔫",rarity:"rare",price:250,chance:30},{name:"Карабин Mk2",icon:"🪖",rarity:"epic",price:700,chance:18},{name:"Тяжелый пулемет",icon:"🔥",rarity:"epic",price:1300,chance:8},{name:"Heavy Sniper Mk2",icon:"🎯",rarity:"legendary",price:3500,chance:4}]},
+clothes:{price:200,items:[{name:"Кепка обычная",icon:"🧢",rarity:"common",price:50,chance:40},{name:"Худи Stone Island",icon:"🧥",rarity:"rare",price:180,chance:30},{name:"Кроссовки Nike Air",icon:"👟",rarity:"epic",price:450,chance:18},{name:"Рюкзак Gucci",icon:"🎒",rarity:"epic",price:850,chance:8},{name:"Сет Луи Виттон",icon:"👑",rarity:"legendary",price:2200,chance:4}]}
+};
+let currentCase='cars',isSpinning=false,balance=parseInt(localStorage.getItem('mc_balance'))||1000,inventory=JSON.parse(localStorage.getItem('mc_inv'))||[];
+const track=document.getElementById('track'),spinBtn=document.getElementById('spin-btn'),CARD_WIDTH=130,WIN_INDEX=35;
+function selectCase(k){if(isSpinning)return;currentCase=k;document.querySelectorAll('.case-tab').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+k).classList.add('active');spinBtn.innerText='Открыть кейс ('+casesData[k].price+' MC)';fillPreviewTrack();}
+function fillPreviewTrack(){track.style.transition='none';track.style.transform='translateX(0px)';track.innerHTML='';const items=casesData[currentCase].items;for(let i=0;i<10;i++){const it=items[i%items.length];track.innerHTML+='<div class="item-card '+it.rarity+'"><div class="item-icon">'+it.icon+'</div><div>'+it.name+'</div></div>';}}
+function updateUI(){document.getElementById('mc-count').innerText=balance;document.getElementById('inv-count').innerText=inventory.length;localStorage.setItem('mc_balance',balance);localStorage.setItem('mc_inv',JSON.stringify(inventory));const g=document.getElementById('inv-grid');g.innerHTML='';inventory.forEach((it,i)=>{g.innerHTML+='<div class="inv-item '+it.rarity+'"><div style="font-size:22px;margin-bottom:4px">'+(it.icon||'🎁')+'</div><div>'+it.name+'</div><button class="sell-btn" onclick="sellItem('+i+')">'+it.price+' MC</button></div>';});}
+function addBalance(){balance+=1000;updateUI();}
+function getRandomItem(items){const r=Math.random()*100;let s=0;for(let it of items){s+=it.chance;if(r<=s)return it;}return items[0];}
+function spin(){const c=casesData[currentCase];if(balance<c.price){alert("Недостаточно MC! Нажмите +1000 сверху.");return;}isSpinning=true;balance-=c.price;updateUI();spinBtn.disabled=true;track.style.transition='none';track.style.transform='translateX(0px)';track.innerHTML='';const win=getRandomItem(c.items);for(let i=0;i<45;i++){const cur=(i===WIN_INDEX)?win:getRandomItem(c.items);track.innerHTML+='<div class="item-card '+cur.rarity+'"><div class="item-icon">'+cur.icon+'</div><div>'+cur.name+'</div></div>';}const w=document.querySelector('.roulette-wrapper').offsetWidth,off=Math.floor(Math.random()*60)-30,tx=(WIN_INDEX*CARD_WIDTH)-(w/2)+(CARD_WIDTH/2)+off;setTimeout(()=>{track.style.transition='transform 5s cubic-bezier(0.15,0.85,0.25,1)';track.style.transform='translateX(-'+tx+'px)';},50);setTimeout(()=>{inventory.unshift(win);updateUI();spinBtn.disabled=false;isSpinning=false;},5100);}
+function sellItem(i){balance+=inventory[i].price;inventory.splice(i,1);updateUI();}
+function sellAll(){if(!inventory.length)return;let t=0;inventory.forEach(it=>t+=it.price);balance+=t;inventory=[];updateUI();}
+fillPreviewTrack();updateUI();
+</script>
+</body>
+</html>
